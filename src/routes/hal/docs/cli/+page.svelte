@@ -28,6 +28,7 @@
 		['--framework, -f', 'Framework — catalog id (zephyr) or package name (default: @typecad/framework-zephyr)'],
 		['--probe, --flash <id>', 'Named probe method — stlink, jlink, dfu, uf2...'],
 		['--port, -p / --baud', 'Serial defaults for the project'],
+		['--app console | gui', "Native only: a terminal program (default) or an SDL window with @typecad/ui. Written as native.app in the config"],
 		['--no-starter / --no-install', 'Skip the blink starter / skip npm install'],
 		['--outDir, -o', 'Where the project goes']
 	];

@@ -338,7 +338,7 @@ async function wizard() {
 				['ui.drawCanvas(canvas, (ctx) => …)', 'Per-frame drawing into a <canvas>'],
 				["ui.drawer.open/close(id) · ui.dialog.open/close(id) · ui.toast(id)", 'Overlays (not in the type definitions yet)'],
 				['ui.window.setTitle(str)', 'Desktop (SDL) window title. Does nothing on hardware'],
-				['ui.window.setIcon(path)', 'Not implemented at runtime. Use display.icon in the config instead'],
+				['ui.window.setIcon(path)', 'Desktop (SDL) window icon from a .bmp file. PNG and ICO need SDL_image, which isn\'t bundled. Does nothing on hardware'],
 			]}
 			monoCols={[0]} />
 	{/snippet}

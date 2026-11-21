@@ -166,6 +166,11 @@ const id = display.readReg(0x00);                    // one-byte register read`;
 		<code>read()</code> and <code>peek()</code> return <strong>one byte or −1</strong>. There is no
 		line API — frame messages in your program.
 	</Callout>
+	<Callout label="On the native target">
+		<code>UART0</code> is the terminal: writes go to stdout and reads come from stdin. The baud is
+		ignored, and it's the only UART there. Bytes pass through untouched, so ANSI escape codes like
+		<code>"\x1b[32m"</code> color your output. See <a href="/hal/docs/frameworks">Frameworks</a>.
+	</Callout>
 	<h3 class="mt-6 text-sm font-bold uppercase tracking-widest">All methods</h3>
 	<DocsTable headers={['Member', 'Description']} rows={uartMethods} monoCols={[0]} />
 </ApiCard>
