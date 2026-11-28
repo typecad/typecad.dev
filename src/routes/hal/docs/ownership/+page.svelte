@@ -192,7 +192,7 @@ i2c.release();   // other code may take it now`;
 	</Callout>
 </ApiCard>
 
-<h2 class="mt-12 text-2xl font-bold tracking-tight">The configuration is the setup</h2>
+<h2 id="the-configuration-is-the-setup" class="mt-12 text-2xl font-bold tracking-tight">The configuration is the setup</h2>
 <p class="mt-3 leading-relaxed text-muted-foreground">
 	There is no <code>begin()</code>. Peripherals are ready the moment your program runs, because
 	construction <em>is</em> the configuration — the arguments you pass become devicetree nodes,
@@ -210,7 +210,7 @@ i2c.release();   // other code may take it now`;
 	constructor.
 </p>
 
-<h2 class="mt-12 text-2xl font-bold tracking-tight">What each one lowers to</h2>
+<h2 id="what-each-one-lowers-to" class="mt-12 text-2xl font-bold tracking-tight">What each one lowers to</h2>
 <div class="mt-4">
 	<DocsTable
 		headers={['Annotation', 'Meaning', 'C++ the transpiler emits']}
@@ -218,7 +218,7 @@ i2c.release();   // other code may take it now`;
 		monoCols={[0]} />
 </div>
 
-<h2 class="mt-12 text-2xl font-bold tracking-tight">The checks</h2>
+<h2 id="the-checks" class="mt-12 text-2xl font-bold tracking-tight">The checks</h2>
 <p class="mt-3 leading-relaxed text-muted-foreground">
 	All of this runs while your program is transpiled — nothing on the board, nothing at runtime.
 	Errors stop the build; warnings and infos explain themselves in the output.

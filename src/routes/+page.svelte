@@ -65,7 +65,7 @@
 
 	{#each HALVES as half (half.href)}
 		<div
-			class="{half.theme} group relative flex flex-1 flex-col border-foreground bg-background px-6 pb-16 pt-4 text-foreground text-center transition-[flex-grow] duration-200 md:min-h-[calc(100vh-5rem)] md:border-r-2 md:last:border-r-0 md:hover:grow-[1.1]">
+			class="{half.theme} product-half group relative isolate flex flex-1 flex-col bg-background px-6 pb-16 pt-4 text-foreground text-center transition-[flex-grow] duration-200 md:min-h-[calc(100vh-5rem)] md:hover:grow-[1.1]">
 			<!-- stretched link: the whole half is clickable -->
 			<a href={half.href} aria-label={half.name} class="absolute inset-0 z-10"></a>
 
@@ -94,22 +94,49 @@
 					{half.cta}
 					<ArrowRight class="size-4 transition-transform group-hover:translate-x-1" />
 				</a>
+			</div>
 		</div>
-	</div>
-{/each}
+		{#if half.href === '/pcb'}
+			<div class="theme-hal product-join pointer-events-none relative z-10 flex shrink-0 items-center justify-center bg-background py-4 md:w-0 md:py-0">
+				<div aria-hidden="true" class="absolute inset-y-0 left-1/2 hidden w-44 -translate-x-1/2 bg-background md:block">
+					<div class="seam-ink theme-pcb absolute inset-0 bg-background"></div>
+				</div>
+				<a
+					href="/together"
+					class="theme-pcb pointer-events-auto relative shrink-0 border-2 border-transparent bg-background px-2 py-3 text-center text-xs leading-relaxed text-foreground hover:border-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground">
+					Design the board.<br />Write its firmware.<br />
+					<strong class="inline-flex items-center gap-1">
+						<span class="together-label">In one project</span>
+						<ArrowRight class="size-3 text-[color:var(--hal-link-red)]" />
+					</strong>
+				</a>
+			</div>
+		{/if}
+	{/each}
 </div>
 
-<div class="border-t-2 border-foreground bg-background px-6 py-6 text-center text-sm text-muted-foreground">
-		<p class="mx-auto max-w-2xl">
-			We design boards and write firmware — both halves get used on our own projects. Questions, or
-			something looks off?
-			<a
-				href="https://github.com/typecad"
-				target="_blank"
-				rel="noreferrer"
-				class="font-bold text-primary underline hover:no-underline">
-				Open an issue on GitHub
-			</a>
-			— we'd rather hear about it.
-		</p>
-</div>
+<style>
+	.product-join {
+		--hal-link-red: color-mix(in oklch, var(--primary) 60%, white);
+	}
+	@media (forced-colors: none) {
+		.together-label {
+			background-image: linear-gradient(90deg in oklab, var(--primary), var(--hal-link-red));
+			background-clip: text;
+			color: transparent;
+		}
+	}
+
+	@media (48rem <= width < 64rem) {
+		.product-half h2 { font-size: 2rem; }
+	}
+	@media (min-width: 48rem) {
+		.product-half.theme-pcb { padding-right: 6rem; }
+		.product-half.theme-hal { padding-left: 6rem; }
+		.seam-ink {
+			mask-image: url('$lib/assets/seam-lines.svg');
+			mask-size: 100% 96px;
+			mask-repeat: repeat-y;
+		}
+	}
+</style>

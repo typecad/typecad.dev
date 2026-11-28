@@ -123,7 +123,7 @@ const id = spi.device(cs).readRegister(0x9F, 3);`;
 	</Callout>
 </ApiCard>
 
-<h2 class="mt-12 text-2xl font-bold tracking-tight">What can be simulated</h2>
+<h2 id="what-can-be-simulated" class="mt-12 text-2xl font-bold tracking-tight">What can be simulated</h2>
 <div class="mt-4">
 	<DocsTable headers={['Simulator class', 'What it does']} rows={simulates} monoCols={[0]} />
 </div>

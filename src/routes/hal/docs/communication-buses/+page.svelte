@@ -25,6 +25,23 @@ if (gps.available() > 0) {            // bytes waiting
   const next = gps.peek();            // look without consuming
 }`;
 
+	const readLineExample = `import { UART0 } from '@typecad/hal';
+
+UART0.write('name? ');
+const name = UART0.readLine();         // blocks until Enter
+UART0.writeLine('hello, ' + name);
+
+// Main-loop form: never block, handle a line when one is complete.
+while (true) {
+  if (UART0.lineReady()) {
+    const cmd = UART0.readLine();      // returns at once, a line is waiting
+    handle(cmd);
+  }
+  // ...other work...
+}
+
+const reply = UART0.readLine(2000);    // give up after 2 s: '' on timeout`;
+
 	const usbExample = `import { USB0 } from '@typecad/hal';
 
 if (!USB0.linked()) {
@@ -52,10 +69,12 @@ const id = display.readReg(0x00);                    // one-byte register read`;
 
 	const uartMethods = [
 		['UART0 / UART1 …', 'Board singletons — ready to use, default 115200'],
-		['new UART(UART0, opts?)', 'Only for non-default facts: baud, rxBufferBytes (default 64)'],
+		['new UART(UART0, opts?)', 'Only for non-default facts: baud, rxBufferBytes (default 64), lineBytes (default 128)'],
 		['write(v) / writeLine(v)', 'Send — v is text, a number, or a boolean'],
 		['available()', 'Bytes waiting in the receive buffer'],
-		['read() / peek()', 'Pop the oldest byte / look without consuming (byte or -1)']
+		['read() / peek()', 'Pop the oldest byte / look without consuming (byte or -1)'],
+		['lineReady()', 'A complete line is waiting (never blocks)'],
+		['readLine(timeoutMs?)', 'One line of text without its terminator. Blocks until a line arrives (0 = forever), returns \'\' on timeout']
 	];
 
 	const i2cMethods = [
@@ -79,7 +98,8 @@ const id = display.readReg(0x00);                    // one-byte register read`;
 		['USB0', 'The USB serial port singleton, ready to use'],
 		['write(v) / writeLine(v)', 'Send — v is text, a number, or a boolean'],
 		['linked() / waitLinked(ms)', 'Host-opened check / bounded blocking wait'],
-		['read() / available()', 'Input from the host']
+		['read() / available()', 'Input from the host'],
+		['lineReady() / readLine(ms?)', 'Same line rules as UART: one line without its terminator, \'\' on timeout']
 	];
 </script>
 
@@ -163,9 +183,48 @@ const id = display.readReg(0x00);                    // one-byte register read`;
 		<CodeBlock code={uartExample} label="uart.ts" />
 	{/snippet}
 	<Callout>
-		<code>read()</code> and <code>peek()</code> return <strong>one byte or −1</strong>. There is no
-		line API — frame messages in your program.
+		<code>read()</code> and <code>peek()</code> return <strong>one byte or −1</strong>. For text,
+		use <code>readLine()</code> below. For binary protocols, frame messages in your program.
 	</Callout>
+	<h3 class="mt-6 text-sm font-bold uppercase tracking-widest">Reading a line</h3>
+	<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+		<code>readLine()</code> assembles received bytes into one line and returns it without its
+		terminator. <code>lineReady()</code> is the non-blocking check for a main loop, and it's the
+		only way to tell a timeout from a genuinely empty line.
+	</p>
+	<div class="mt-3">
+		<CodeBlock code={readLineExample} label="readline.ts" />
+	</div>
+	<ul class="mt-3 ml-4 list-disc space-y-1 text-sm leading-relaxed text-muted-foreground">
+		<li>
+			The same rules apply on a Zephyr UART, a USB CDC port, and the desktop terminal. On native,
+			<code>UART0.readLine()</code> means "wait for the user to press Enter".
+		</li>
+		<li>
+			A line ends at LF, CR, or CRLF. CRLF counts as one terminator. An empty line returns
+			<code>''</code>.
+		</li>
+		<li>
+			<code>readLine(timeoutMs)</code> returns <code>''</code> on timeout, and any partial line stays
+			buffered for the next call.
+		</li>
+		<li>
+			Text is 7-bit ASCII. Printable characters and TAB are kept. Control characters and non-ASCII
+			bytes (including the bytes of a UTF-8 character) are dropped.
+		</li>
+		<li>
+			There's no echo and no backspace editing on a serial line. The desktop console edits the line
+			itself and sends it finished.
+		</li>
+		<li>
+			Text past <code>lineBytes</code> (default 128) is dropped, but the line still ends normally.
+			Size <code>rxBufferBytes</code> for the longest line a busy program still needs to receive.
+		</li>
+		<li>
+			A closed stdin never delivers another line on native, so a bare <code>readLine()</code> waits
+			forever. Pass a timeout if the program should end with its input.
+		</li>
+	</ul>
 	<Callout label="On the native target">
 		<code>UART0</code> is the terminal: writes go to stdout and reads come from stdin. The baud is
 		ignored, and it's the only UART there. Bytes pass through untouched, so ANSI escape codes like

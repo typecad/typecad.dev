@@ -54,10 +54,8 @@ const mainTs = `import { GPIO, LED, Time } from '@typecad/hal';
 const led = new GPIO(LED, GPIO.OUTPUT);
 
 while (true) {
-  led.set(true);      // LED on — polarity is handled for you
-  Time.sleep(500);    // half a second
-  led.set(false);     // LED off
-  Time.sleep(500);
+  led.toggle();
+  Time.sleep(500);    // half a second between changes
 }`;
 
 const blinkTest = `import { describe, done } from '@typecad/hal/testing';
@@ -66,14 +64,15 @@ import { GPIO, LED, Time } from '@typecad/hal';
 describe("Blink")
   .it("turns the LED on")
   .expect((() => {
-    const led = new GPIO(LED, GPIO.OUTPUT);
-    led.set(true);
+    const led = new GPIO(LED, GPIO.OUTPUT | GPIO.OUTPUT_INIT_LOW);
+    led.toggle();
     return led.get();
   })).toBe(true)
   .it("turns the LED off")
   .expect((() => {
-    const led = new GPIO(LED, GPIO.OUTPUT);
-    led.set(false);
+    const led = new GPIO(LED, GPIO.OUTPUT | GPIO.OUTPUT_INIT_LOW);
+    led.toggle();
+    led.toggle();
     return led.get();
   })).toBe(false);
 
@@ -414,10 +413,9 @@ const v5 = typecad.named('V5').net(vin.power, r1.pin(1));
 const led = typecad.named('LED_A').net(r1.pin(2), d1.pin(1), r2.pin(1));
 const gnd = typecad.named('GND').net(vin.gnd, d1.pin(2), r2.pin(2));
 
-// the router connects every net — width and clearance come from the board rules
-for (const net of [v5, led, gnd]) {
-  typecad.route(net);
-}
+// route the nets together — width and clearance come from the board rules
+const routed = typecad.routeAll([v5, led, gnd]);
+if (!routed.success) console.warn('unrouted:', routed.failed);
 
 typecad.create(j1, r1, r2, d1);`;
 
@@ -841,7 +839,7 @@ export const workspaceExamples: Record<string, WorkspaceExample> = {
 		description:
 			'Place a small board with the placement helpers — rightOf, below, sameAs — then let the router connect every net. No manual tracks.',
 		board: '2 layers · 3 nets',
-		tags: ['placement helpers', 'route'],
+		tags: ['placement helpers', 'routeAll'],
 		tree: {
 			type: 'folder',
 			path: 'my-project',

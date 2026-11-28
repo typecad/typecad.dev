@@ -207,7 +207,7 @@ typecad.route(usb90, { impedance: { target: 90, tolerance: 5 } });`;
 		['line({ start, end })', 'Line segment'],
 		['poly({ points })', 'Polygon'],
 		['arc({ start, mid, end })', 'KiCAD 3-point arc'],
-		['text({ text, x, y, ... })', 'Text on the board']
+		['text({ text, x, y, ... })', 'Text on the board. On a copper layer it’s real copper: the router keeps clear of it and DRC checks it']
 	];
 
 	const textPositioning = [
@@ -315,6 +315,13 @@ typecad.route(usb90, { impedance: { target: 90, tolerance: 5 } });`;
 	<div class="mt-3">
 		<DocsTable headers={['Field', 'Type', 'Description']} rows={textPositioning} monoCols={[0, 1]} />
 	</div>
+	<Callout>
+		Text on <code>F.Cu</code> or <code>B.Cu</code> is copper with no net, so a track that touches
+		it shorts it. The router routes around a padded box over the letters. We draw text with the
+		Hershey stroke font, and KiCad uses its own, so letter widths differ by up to about 0.3 mm at
+		1.5 mm text. DRC measures from where KiCad puts the letters. Where the two fonts disagree, it
+		gives a <code>copper_text_possible_clash</code> warning instead of an error.
+	</Callout>
 </ApiCard>
 
 <ApiCard
@@ -331,7 +338,7 @@ typecad.route(usb90, { impedance: { target: 90, tolerance: 5 } });`;
 	</p>
 </ApiCard>
 
-<h2 class="mt-12 text-2xl font-bold tracking-tight">Design rules</h2>
+<h2 id="design-rules" class="mt-12 text-2xl font-bold tracking-tight">Design rules</h2>
 <p class="mt-3 leading-relaxed text-muted-foreground">
 	Rules default to the JLCPCB no-surcharge standard and are written to
 	<code>./build/{'{name}'}.kicad_pro</code> for DRC. Override any subset with the
@@ -347,7 +354,7 @@ typecad.route(usb90, { impedance: { target: 90, tolerance: 5 } });`;
 	</div>
 </div>
 
-<h2 class="mt-12 text-2xl font-bold tracking-tight">Net classes</h2>
+<h2 id="net-classes" class="mt-12 text-2xl font-bold tracking-tight">Net classes</h2>
 <ApiCard
 	name="netClass / assign"
 	kind="method"
@@ -363,7 +370,7 @@ typecad.route(usb90, { impedance: { target: 90, tolerance: 5 } });`;
 	</Callout>
 </ApiCard>
 
-<h2 class="mt-12 text-2xl font-bold tracking-tight">Stackup, planes & impedance</h2>
+<h2 id="stackup-planes-impedance" class="mt-12 text-2xl font-bold tracking-tight">Stackup, planes & impedance</h2>
 <ApiCard
 	name="stackup"
 	kind="method"
@@ -421,7 +428,7 @@ typecad.route(usb90, { impedance: { target: 90, tolerance: 5 } });`;
 	</MethodDoc>
 </ApiCard>
 
-<h2 class="mt-12 text-2xl font-bold tracking-tight">Stitching & teardrops</h2>
+<h2 id="stitching-teardrops" class="mt-12 text-2xl font-bold tracking-tight">Stitching & teardrops</h2>
 <ApiCard
 	name="stitch"
 	kind="method"

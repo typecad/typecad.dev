@@ -22,6 +22,7 @@ export const HAL_DOC_GROUPS: HalDocGroup[] = [
 			}
 		]
 	},
+	{ title: 'Concepts', areas: [{ slug: 'concepts', title: 'HAL concepts', blurb: 'Directives, pins, timing, and board singletons' }] },
 	{
 		title: 'Peripherals & I/O',
 		areas: [

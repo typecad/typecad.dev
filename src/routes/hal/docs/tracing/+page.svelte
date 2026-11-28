@@ -173,7 +173,7 @@ done();`;
 	</p>
 </ApiCard>
 
-<h2 class="mt-12 text-2xl font-bold tracking-tight">Drift against the last good run</h2>
+<h2 id="drift-against-the-last-good-run" class="mt-12 text-2xl font-bold tracking-tight">Drift against the last good run</h2>
 <p class="mt-3 leading-relaxed text-muted-foreground">
 	Every green capture stamps its report beside the build. Pass <code>--baseline</code> (bare, for
 	the stamp, or with a path) and the fresh capture is compared against it — a metric regresses when
@@ -183,7 +183,7 @@ done();`;
 </p>
 <CodeBlock code={driftOutput} label="terminal" class="mt-4" />
 
-<h2 class="mt-12 text-2xl font-bold tracking-tight">Budgets as test assertions</h2>
+<h2 id="budgets-as-test-assertions" class="mt-12 text-2xl font-bold tracking-tight">Budgets as test assertions</h2>
 <p class="mt-3 leading-relaxed text-muted-foreground">
 	A test chain can end in <code>.trace()</code>. The gate grammar is the same one the CLI uses;
 	the verdict is computed host-side over the heartbeats that landed inside that test, and it fails
@@ -199,7 +199,7 @@ done();`;
 	your project config; without it the assertion fails with the remedy instead of guessing.
 </p>
 
-<h2 class="mt-12 text-2xl font-bold tracking-tight">The report panel</h2>
+<h2 id="the-report-panel" class="mt-12 text-2xl font-bold tracking-tight">The report panel</h2>
 <p class="mt-3 leading-relaxed text-muted-foreground">
 	<code>build --diagnostics</code> writes a full report beside your code — execution flow, pin
 	usage, the SRAM map, stack paths, timing, all with diagrams. The VS Code extension renders it,

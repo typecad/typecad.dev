@@ -99,7 +99,7 @@
 <screen id="settings">
   <header class="screenHeader">
     <a href="#home">&lt; Back</a>
-    <h2>Settings</h2>
+    <h2 id="settings">Settings</h2>
   </header>
   <main class="scrollBody">
     <!-- taller than the display: drag to scroll -->

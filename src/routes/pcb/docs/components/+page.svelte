@@ -99,7 +99,7 @@ typecad-pcb search "SOIC-8" --footprint --json`;
 </ApiCard>
 
 <div class="mt-10 border-2 border-foreground bg-card p-5 shadow-sm">
-	<h2 class="text-lg font-bold">Connectors &amp; mechanical parts</h2>
+	<h2 id="connectors-amp-mechanical-parts" class="text-lg font-bold">Connectors &amp; mechanical parts</h2>
 	<p class="mt-2 text-sm leading-relaxed">
 		A few common non-IC parts ship as ready-made classes, alongside the passives — all from the
 		package root:
@@ -116,7 +116,7 @@ let tie1 = new NetTie({ schematic: pcb.schematic, net1: vbus_pin, net2: vout_pin
 </div>
 
 <div class="mt-10 border-2 border-foreground bg-card p-5 shadow-sm">
-	<h2 class="text-lg font-bold">typecad add component</h2>
+	<h2 id="typecad-add-component" class="text-lg font-bold">typecad add component</h2>
 	<p class="mt-2 text-sm leading-relaxed">
 		The better way to create components. Run <code>typecad-pcb add component</code> from the
 		<code>./hw</code> directory, or click the <code>add_component</code> button in the VSCode GUI

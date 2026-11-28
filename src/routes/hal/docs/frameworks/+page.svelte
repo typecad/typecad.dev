@@ -164,8 +164,12 @@ while (count < 3) {
 			for the console, so colors work in the classic console as well as Windows Terminal.
 		</li>
 		<li>
-			There's no <code>readLine()</code> yet, and <code>String.fromCharCode()</code> doesn't lower, so
-			you can't build a string from typed bytes. Compare byte values instead.
+			<code>UART0.readLine()</code> waits for the user to press Enter and returns the line as text.
+			<code>lineReady()</code> is the non-blocking check. Pass a timeout if the program should end
+			when input does, since a closed stdin never delivers another line. See
+			<a href="/hal/docs/communication-buses">Communication Buses</a>.
+			<code>String.fromCharCode()</code> still doesn't lower, so use <code>readLine()</code> rather
+			than building a string from bytes.
 		</li>
 		<li>
 			A <code>gui</code> app on Windows has no console, so writes go nowhere and reads return −1.
@@ -179,7 +183,7 @@ while (count < 3) {
 	</Callout>
 </ApiCard>
 
-<h2 class="mt-12 text-2xl font-bold tracking-tight">Choosing</h2>
+<h2 id="choosing" class="mt-12 text-2xl font-bold tracking-tight">Choosing</h2>
 <div class="mt-4">
 	<DocsTable headers={['', 'Zephyr', 'Native']} rows={compare} />
 </div>

@@ -76,6 +76,22 @@ export default config;`;
 	{#snippet example()}
 		<CodeBlock code={contractConfig} label="typecad-hal.config.ts" />
 	{/snippet}
+	<h3 class="mt-5 font-bold">Where do I find the SoC name?</h3>
+	<p class="mt-3 text-sm leading-relaxed">
+		<code>soc</code> is Zephyr's identifier for your MCU. Find a board with the same MCU in
+		the <a href="https://docs.zephyrproject.org/latest/boards/index.html" class="font-bold text-primary underline">Zephyr board catalog</a>
+		and copy the <strong>SoC</strong> value under <strong>Board Overview</strong>. For the
+		<code>STM32F411CEU6</code> in this contract, the
+		<a href="https://docs.zephyrproject.org/latest/boards/weact/blackpill_f411ce/doc/index.html" class="font-bold text-primary underline">Black Pill page</a>
+		lists <code>stm32f411xe</code>. Copy that exact identifier, rather than the full chip part
+		number or the board name.
+	</p>
+	<p class="mt-3 text-sm leading-relaxed">
+		You can also check the board's <code>board.yml</code> in your installed Zephyr tree:
+		<code>boards/weact/blackpill_f411ce/board.yml</code> for this example. Use the matching
+		<code>name</code> under <code>board.socs</code>. If several SoCs are listed, pick the one
+		that matches your MCU.
+	</p>
 	<Callout>
 		Wrong pin? It never compiled anyway: reaching a pin the contract doesn't declare is a
 		module-resolution error, same as unsupported hardware on a dev board.

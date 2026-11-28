@@ -221,7 +221,7 @@ screen.pumpBtn.onClick(() => {
 	</Callout>
 </ApiCard>
 
-<h2 class="mt-12 text-2xl font-bold">📒 The rest of the UI docs</h2>
+<h2 id="the-rest-of-the-ui-docs" class="mt-12 text-2xl font-bold">📒 The rest of the UI docs</h2>
 <ul class="mt-4 space-y-2 text-sm leading-relaxed">
 	{#each pages as [title, href, covers] (href)}
 		<li>

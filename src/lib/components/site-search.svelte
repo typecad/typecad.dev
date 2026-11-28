@@ -20,6 +20,7 @@
 	let searchQuery = $state('');
 	let index: SearchResult[] = $state([]);
 	let loading = $state(false);
+	let shortcut = $state('Ctrl K');
 
 	const section = $derived(page.url.pathname.startsWith('/pcb') ? 'pcb' : 'hal');
 
@@ -77,16 +78,7 @@
 				if (wordBoundary.test(content)) score += 5;
 				if (score === 0 && content.includes(query)) score += 1;
 
-				let contextualPreview = result.preview;
-				const match = wordBoundary.exec(result.content);
-				if (match) {
-					const start = Math.max(0, match.index - 50);
-					const end = Math.min(result.content.length, match.index + query.length + 50);
-					let excerpt = result.content.slice(start, end);
-					if (start > 0) excerpt = '...' + excerpt;
-					if (end < result.content.length) excerpt = excerpt + '...';
-					contextualPreview = excerpt;
-				}
+				const contextualPreview = result.preview;
 
 				return { ...result, score, contextualPreview };
 			})
@@ -104,6 +96,7 @@
 	}
 
 	onMount(() => {
+		shortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K';
 		function handleKeydown(e: KeyboardEvent) {
 			if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
 				e.preventDefault();
@@ -118,13 +111,14 @@
 <Button
 	variant="outline"
 	size="sm"
+	aria-label={`Search ${section} docs`}
 	class="gap-2 text-muted-foreground"
 	onclick={() => (open = true)}>
 	<Search class="size-4" />
 	<span class="hidden md:inline">Search {section} docs</span>
 	<kbd
 		class="hidden pointer-events-none md:inline-flex h-5 select-none items-center gap-1 border border-muted-foreground/40 px-1 font-mono text-[10px] font-bold">
-		⌘K
+		{shortcut}
 	</kbd>
 </Button>
 

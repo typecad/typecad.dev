@@ -50,13 +50,8 @@
 			<a href="/pcb/docs/getting-started" class={buttonVariants({ size: 'lg' })}>
 				Get started <ArrowRight class="size-4" />
 			</a>
-			<a
-				href="https://github.com/typecad/typecad"
-				target="_blank"
-				rel="noreferrer"
-				class={buttonVariants({ variant: 'outline', size: 'lg' })}>
-				github/typecad
-			</a>
+			<a href="/pcb/examples/first-board" class={buttonVariants({ variant: 'outline', size: 'lg' })}>Your first board</a>
+			<a href="/pcb/docs" class="text-sm font-bold underline">Browse reference</a>
 		</div>
 	</div>
 
@@ -89,7 +84,7 @@
 		<p class="max-w-xl text-sm text-muted-foreground">
 			We use pcb on our own boards — and hal for their firmware. Something needs work?
 			<a
-				href="https://github.com/typecad/typecad"
+				href="https://github.com/typecad/pcb"
 				target="_blank"
 				rel="noreferrer"
 				class="font-bold text-primary underline hover:no-underline">

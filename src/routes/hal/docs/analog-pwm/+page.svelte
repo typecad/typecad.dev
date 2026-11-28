@@ -136,7 +136,7 @@ dimmer.setDuty(0.5);                                    // fraction 0.0-1.0`;
 	<DocsTable headers={['Member', 'Description']} rows={pwmMethods} monoCols={[0]} />
 </ApiCard>
 
-<h2 class="mt-12 text-2xl font-bold tracking-tight">API reference</h2>
+<h2 id="api-reference" class="mt-12 text-2xl font-bold tracking-tight">API reference</h2>
 <div class="mt-4">
 	<DocsTable headers={['Member', 'Description']} rows={apiReference} monoCols={[0]} />
 </div>

@@ -98,7 +98,7 @@ Power.offFor(60_000);   // soft-off; the RTC wakes the board in one minute
 	</Callout>
 </ApiCard>
 
-<h2 class="mt-12 text-2xl font-bold tracking-tight">Why light sleep isn't a method</h2>
+<h2 id="why-light-sleep-isn-t-a-method" class="mt-12 text-2xl font-bold tracking-tight">Why light sleep isn't a method</h2>
 <p class="mt-3 leading-relaxed text-muted-foreground">
 	The SoC's devicetree declares its power states as facts, and typeCAD harvests them into the
 	board module (<code>zephyr.power.states.*</code> — inspectable with

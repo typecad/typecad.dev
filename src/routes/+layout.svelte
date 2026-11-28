@@ -10,7 +10,7 @@
 
 	// wordmark takes the product's identity on its routes: green for pcb, red for hal
 	const isPcb = $derived(page.url.pathname.startsWith('/pcb'));
-	const product = $derived(isPcb ? 'pcb' : 'hal');
+	const product = $derived(isPcb ? 'pcb' : page.url.pathname.startsWith('/hal') ? 'hal' : '');
 	const accent = $derived(
 		isPcb ? 'text-[oklch(0.7919_0.2124_148.45)]' : 'text-primary'
 	);
@@ -36,19 +36,19 @@
 <div class="flex min-h-screen flex-col bg-background font-sans text-foreground">
 	{#if page.url.pathname !== '/'}
 			<header class="sticky top-0 z-50 border-b-2 border-foreground bg-background">
-				<div class="container flex h-14 items-center justify-end sm:justify-between">
+				<div class="container flex h-14 items-center justify-between gap-1">
 					<a
 						href="/"
-						class="hidden items-center gap-2 font-bold sm:flex">
+						class="flex shrink-0 items-center gap-1 font-bold sm:gap-2" aria-label="typeCAD home">
 						<span
-							class="inline-block size-5 border-2 border-foreground shadow-[3px_3px_0_0_hsl(0_0%_0%/1)] {swatch}"></span>
-						type<span class={accent}>CAD/{product}</span>
+							class="hidden sm:inline-block size-5 border-2 border-foreground shadow-[3px_3px_0_0_hsl(0_0%_0%/1)] {swatch}"></span>
+						type<span class={accent}>CAD<span class="hidden sm:inline">{product ? `/${product}` : ''}</span></span>
 					</a>
 					<nav class="flex items-center gap-1 text-sm font-medium">
 						<a
 							href="/pcb"
 							class={cn(
-								'border-2 border-transparent px-3 py-1.5 transition-colors hover:border-foreground',
+								'border-2 border-transparent px-1.5 sm:px-3 py-1.5 transition-colors hover:border-foreground',
 								page.url.pathname.startsWith('/pcb') ? 'border-foreground' : ''
 							)}>
 							pcb
@@ -56,7 +56,7 @@
 						<a
 							href="/hal"
 							class={cn(
-								'border-2 border-transparent px-3 py-1.5 transition-colors hover:border-foreground',
+								'border-2 border-transparent px-1.5 sm:px-3 py-1.5 transition-colors hover:border-foreground',
 								page.url.pathname.startsWith('/hal') ? 'border-foreground' : ''
 							)}>
 							hal
@@ -64,7 +64,7 @@
 						<a
 							href="/news"
 							class={cn(
-								'border-2 border-transparent px-3 py-1.5 transition-colors hover:border-foreground',
+								'border-2 border-transparent px-1.5 sm:px-3 py-1.5 transition-colors hover:border-foreground',
 								page.url.pathname.startsWith('/news') ? 'border-foreground' : ''
 							)}>
 							news
@@ -74,6 +74,12 @@
 						{/if}
 					</nav>
 				</div>
+			{#if product}
+				<nav aria-label="Product navigation" class="container flex gap-5 pb-2 text-sm">
+					<a href="/{product}/docs" class="hover:underline">Docs</a>
+					<a href="/{product}/examples" class="hover:underline">Examples</a>
+				</nav>
+				{/if}
 			</header>
 	{/if}
 

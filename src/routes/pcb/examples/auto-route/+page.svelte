@@ -48,17 +48,23 @@ npx @typecad/pcb build`;
 				Gaps are courtyard edge to courtyard edge.
 			</li>
 			<li>
-				Every net is built with <code>named()</code> and passed to <code>route()</code> — the
-				router connects each one, choosing layers and dropping vias per the board's via policy.
+				Every net is built with <code>named()</code> and handed to <code>routeAll()</code> in one
+				call. The router connects them as a set, choosing layers and dropping vias per the board's
+				via policy. If a net won't fit, it rips the board back up and tries again with that net
+				first.
+			</li>
+			<li>
+				<code>routeAll()</code> doesn't throw when a net stays unrouted. Check
+				<code>routed.success</code>, or <code>routed.failed</code> for the net names.
 			</li>
 			<li>
 				Trace width and clearance aren't in the file because they come from the board's design
 				rules — the JLCPCB no-surcharge standard unless you change them.
 			</li>
 			<li>
-				When the router picks something you don't like, override the net:
-				<code>typecad.route(net, &#123; width: 0.5 &#125;)</code>, or route it by hand with
-				<code>track()</code> instead.
+				When the router picks something you don't like, override that one net:
+				<code>typecad.routeAll([&#123; net: v5, options: &#123; width: 0.5 &#125; &#125;, led, gnd])</code>,
+				or route it by hand with <code>track()</code> instead.
 			</li>
 		</ul>
 
@@ -78,7 +84,7 @@ npx @typecad/pcb build`;
 		<ul class="ml-6 mt-3 list-disc space-y-1 text-sm">
 			<li>
 				<a href="/pcb/docs/routing" class="font-bold text-primary underline">Routing</a>
-				— route options, powerInfo widths, and the manual TrackBuilder
+				— routeAll and route options, powerInfo widths, and the manual TrackBuilder
 			</li>
 			<li>
 				<a href="/pcb/docs/placement" class="font-bold text-primary underline">Placement</a>

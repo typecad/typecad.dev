@@ -64,7 +64,7 @@ cd my-project`;
 			<CodeBlock code={flash} label="terminal" />
 		</div>
 		<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
-			When the flash finishes, the onboard LED blinks twice a second. Change <code>500</code> to
+			When the flash finishes, the onboard LED changes state every half second. Change <code>500</code> to
 			<code>100</code> and rebuild — the whole edit-build-flash cycle is one command.
 		</p>
 

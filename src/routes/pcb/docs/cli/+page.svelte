@@ -42,7 +42,8 @@
 		['[entry]', 'Optional entry file override'],
 		['--watch, -w', 'Rebuild on file changes'],
 		['--outDir <dir>', 'Output directory (default ./build/)'],
-		['--typecheck', 'Run tsc --noEmit before building (the default build runs via tsx and does not type-check)'],
+		['--typecheck', 'Type-check the files the board imports before building (the default build runs via tsx and does not type-check)'],
+		['--json', 'Print one result object instead of the summary'],
 		['--skip-erc / --skip-drc', "With --diagnostics: leave one check out of the report"],
 		['--diagnostics', 'Write a Markdown board report (--out=<file.md> names it)'],
 		['--verbose', 'Chatty output']
@@ -129,6 +130,14 @@ typecad-pcb query unconnected --json`;
 	<div class="mt-3">
 		<DocsTable headers={['Flag', 'Meaning']} rows={buildFlags} monoCols={[0]} />
 	</div>
+	<p class="mt-3 text-sm leading-relaxed">
+		A failed build prints one error per problem, with a code frame at your own line: the
+		component's declaration for a missing footprint, <code>file:line:col</code> for a syntax error.
+		It fails, rather than reporting built, when the entry file wrote nothing (no
+		<code>create()</code> call), and it removes any partial output. A flag that needs a partner,
+		like <code>--skip-erc</code> without <code>--diagnostics</code>, gets a warning instead of being
+		quietly ignored.
+	</p>
 </ApiCard>
 
 <ApiCard

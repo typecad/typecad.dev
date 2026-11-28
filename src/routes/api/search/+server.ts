@@ -82,7 +82,7 @@ function resultsFromGlob(
 			title,
 			href,
 			content,
-			preview: content.slice(0, 200),
+			preview: mod.default.match(/<meta\s+name="description"\s+content="([^"]+)"/)?.[1] ?? title,
 			section
 		});
 	}

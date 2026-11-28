@@ -99,7 +99,7 @@ export default defineConfig({
 	<DocsTable headers={['Function', 'Description']} rows={functions} monoCols={[0]} />
 </ApiCard>
 
-<h2 class="mt-12 text-2xl font-bold tracking-tight">typecad.conf.ts</h2>
+<h2 id="typecad-conf-ts" class="mt-12 text-2xl font-bold tracking-tight">typecad.conf.ts</h2>
 <p class="mt-2 text-sm leading-relaxed">
 	Projects are configured with a <code>typecad.conf.ts</code> file in the <code>hw/</code>
 	directory — build settings, KiCAD paths, and other options:

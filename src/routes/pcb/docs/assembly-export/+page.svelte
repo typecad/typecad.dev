@@ -132,7 +132,7 @@ J6,17.795,66.345,T,0`;
 	</p>
 </ApiCard>
 
-<h2 class="mt-12 text-2xl font-bold tracking-tight">What the files look like</h2>
+<h2 id="what-the-files-look-like" class="mt-12 text-2xl font-bold tracking-tight">What the files look like</h2>
 <p class="mt-2 text-sm leading-relaxed">
 	The JLCPCB profile's CPL — mm, integer rotation, T/B for the side:
 </p>
@@ -157,7 +157,7 @@ J6,17.795,66.345,T,0`;
 	footprint, side) instead of failing — the part number column just stays empty.
 </p>
 
-<h2 class="mt-12 text-2xl font-bold tracking-tight">Running your own machine</h2>
+<h2 id="running-your-own-machine" class="mt-12 text-2xl font-bold tracking-tight">Running your own machine</h2>
 <p class="mt-2 text-sm leading-relaxed">
 	The <code>openpnp</code> profile writes a native <code>&lt;board&gt;.board.xml</code> beside the
 	CSV — open it from OpenPnP's Boards tab, no import step and no empty board to create first. It
@@ -216,7 +216,7 @@ J6,17.795,66.345,T,0`;
 	discarding the OpenPnP edits.
 </p>
 
-<h2 class="mt-12 text-2xl font-bold tracking-tight">Which centroid?</h2>
+<h2 id="which-centroid" class="mt-12 text-2xl font-bold tracking-tight">Which centroid?</h2>
 <p class="mt-2 text-sm leading-relaxed">
 	"Center of the component" has three answers, and it matters more than it sounds:
 </p>

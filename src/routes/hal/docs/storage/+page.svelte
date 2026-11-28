@@ -126,7 +126,7 @@ boot.write(String(Number(boot.read() || '0') + 1));`;
 	<DocsTable headers={['Member', 'Description']} rows={fileMethods} monoCols={[0]} />
 </ApiCard>
 
-<h2 class="mt-12 text-2xl font-bold tracking-tight">Which one to use</h2>
+<h2 id="which-one-to-use" class="mt-12 text-2xl font-bold tracking-tight">Which one to use</h2>
 <div class="mt-4">
 	<DocsTable headers={['', 'Store', 'File']} rows={which} />
 </div>

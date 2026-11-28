@@ -124,7 +124,7 @@ callback(() => {
 	</Callout>
 </ApiCard>
 
-<h2 class="mt-12 text-2xl font-bold tracking-tight">The validators</h2>
+<h2 id="the-validators" class="mt-12 text-2xl font-bold tracking-tight">The validators</h2>
 <p class="mt-3 leading-relaxed text-muted-foreground">
 	Every build runs the full validator set against the IR — the mistakes that would be a debug
 	session on hardware are build errors here. Off-board (simulator) or skipped with

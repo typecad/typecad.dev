@@ -38,7 +38,7 @@ typecad.create();`;
 	dragging.
 </p>
 
-<h2 class="mt-10 text-2xl font-bold tracking-tight">The smallest board</h2>
+<h2 id="the-smallest-board" class="mt-10 text-2xl font-bold tracking-tight">The smallest board</h2>
 <div class="mt-4">
 	<CodeBlock code={quickstart} label="typecad.ts" />
 </div>
@@ -49,7 +49,7 @@ typecad.create();`;
 	directory to build; a <code>typecad.conf.ts</code> file there configures it.
 </p>
 
-<h2 class="mt-10 text-2xl font-bold tracking-tight">The flow</h2>
+<h2 id="the-flow" class="mt-10 text-2xl font-bold tracking-tight">The flow</h2>
 <div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2">
 	<div class="border-2 border-foreground bg-card p-4 shadow-sm">
 		<p class="text-xs font-bold uppercase tracking-widest text-muted-foreground">typeCAD</p>
@@ -79,7 +79,7 @@ typecad.create();`;
 	KiCAD works for the visual pass too if you'd rather use it.
 </p>
 
-<h2 class="mt-12 text-2xl font-bold tracking-tight">Areas</h2>
+<h2 id="areas" class="mt-12 text-2xl font-bold tracking-tight">Areas</h2>
 {#each PCB_DOC_GROUPS as group, gi (group.title)}
 	<p class="mt-6 text-xs font-bold uppercase tracking-widest text-muted-foreground underline decoration-2 underline-offset-4">
 		{group.title}

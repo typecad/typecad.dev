@@ -88,7 +88,7 @@ while (true) {
 	<CodeBlock code={flagPattern} label="flag-pattern.ts" class="mt-3" />
 </ApiCard>
 
-<h2 class="mt-12 text-2xl font-bold tracking-tight">Interrupts or polling?</h2>
+<h2 id="interrupts-or-polling" class="mt-12 text-2xl font-bold tracking-tight">Interrupts or polling?</h2>
 <div class="mt-4">
 	<DocsTable headers={['', 'Interrupt', 'Poll in an async task']} rows={vsPolling} />
 </div>

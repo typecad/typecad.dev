@@ -93,7 +93,7 @@ wdt.feed();                        // keep it alive`;
 	<DocsTable headers={['Member', 'Description']} rows={watchdogMethods} monoCols={[0]} />
 </ApiCard>
 
-<h2 class="mt-12 text-2xl font-bold tracking-tight">What isn't here</h2>
+<h2 id="what-isn-t-here" class="mt-12 text-2xl font-bold tracking-tight">What isn't here</h2>
 <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
 	Capacitive-touch GPIOs and the on-die temperature sensor aren't supported — there is no stable
 	driver surface for either on the supported chips. Touch <em>display

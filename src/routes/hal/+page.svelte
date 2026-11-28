@@ -53,13 +53,8 @@
 			<a href="/hal/docs/getting-started" class={buttonVariants({ size: 'lg' })}>
 				Get started <ArrowRight class="size-4" />
 			</a>
-			<a
-				href="https://github.com/typecad/hal"
-				target="_blank"
-				rel="noreferrer"
-				class={buttonVariants({ variant: 'outline', size: 'lg' })}>
-				github/typecad/hal
-			</a>
+			<a href="/hal/examples/blink" class={buttonVariants({ variant: 'outline', size: 'lg' })}>Blink example</a>
+			<a href="/hal/docs" class="text-sm font-bold underline">Browse reference</a>
 		</div>
 	</div>
 

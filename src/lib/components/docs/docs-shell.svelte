@@ -53,11 +53,38 @@
 
 	// --- mobile nav drawer (the sidebar is desktop-only) ---
 	let navOpen = $state(false);
+	let navTrigger: HTMLButtonElement;
+	let drawer = $state<HTMLDivElement>();
+	let headings = $state<{ id: string; title: string }[]>([]);
+
+	function closeNav() {
+		navOpen = false;
+		navTrigger?.focus();
+	}
+
+	function handleDrawerKey(e: KeyboardEvent) {
+		if (e.key === 'Escape') {
+			e.preventDefault();
+			closeNav();
+		} else if (e.key === 'Tab' && drawer) {
+			const items = Array.from(drawer.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'));
+			const first = items[0];
+			const last = items[items.length - 1];
+			if (e.shiftKey && document.activeElement === first) {
+				e.preventDefault();
+				last?.focus();
+			} else if (!e.shiftKey && document.activeElement === last) {
+				e.preventDefault();
+				first?.focus();
+			}
+		}
+	}
 
 	$effect(() => {
 		if (!navOpen) return;
 		const prevOverflow = document.body.style.overflow;
 		document.body.style.overflow = 'hidden';
+		requestAnimationFrame(() => drawer?.querySelector<HTMLElement>('button')?.focus());
 		return () => {
 			document.body.style.overflow = prevOverflow;
 		};
@@ -111,6 +138,10 @@
 
 	afterNavigate((navigation) => {
 		navOpen = false;
+		requestAnimationFrame(() => {
+			headings = Array.from(contentEl?.querySelectorAll<HTMLHeadingElement>('h2[id]') ?? [])
+				.map((heading) => ({ id: heading.id, title: heading.textContent?.trim() ?? '' }));
+		});
 		const q = navigation.to?.url.searchParams.get('q');
 		if (q) {
 			// the new page renders before afterNavigate resolves; one frame for safety
@@ -192,17 +223,15 @@
 		{/if}
 {/snippet}
 
-<svelte:window
-	onkeydown={(e) => {
-		if (navOpen && e.key === 'Escape') navOpen = false;
-	}} />
+<svelte:window onkeydown={(e) => { if (navOpen) handleDrawerKey(e); }} />
 
 <section class="{theme} flex flex-1 flex-col bg-background text-foreground">
 	<!-- mobile: the sidebar is hidden below lg, so expose it through a drawer -->
-	<div class="sticky top-14 z-40 border-b-2 border-foreground bg-background lg:hidden">
+	<div class="sticky top-[88px] z-40 border-b-2 border-foreground bg-background lg:hidden">
 		<div class="mx-auto flex h-11 max-w-6xl items-center px-6">
 			<button
 				type="button"
+				bind:this={navTrigger}
 				class="-ml-2 flex min-w-0 items-center gap-2 border-2 border-transparent px-2 py-1 text-sm font-medium transition-colors hover:border-foreground"
 				aria-label="Open docs menu"
 				aria-expanded={navOpen}
@@ -220,11 +249,12 @@
 		<div
 			class="fixed inset-0 z-[60] bg-black/50 lg:hidden"
 			transition:fade={{ duration: 150 }}
-			onclick={() => (navOpen = false)}
+			onclick={closeNav}
 			aria-hidden="true">
 		</div>
 		<div
 			id="docs-mobile-nav"
+			bind:this={drawer}
 			role="dialog"
 			aria-modal="true"
 			aria-label={navTitle}
@@ -236,7 +266,7 @@
 					type="button"
 					class="border-2 border-transparent p-1 transition-colors hover:border-foreground"
 					aria-label="Close docs menu"
-					onclick={() => (navOpen = false)}>
+					onclick={closeNav}>
 					<X class="size-5" />
 				</button>
 			</div>
@@ -248,7 +278,7 @@
 		class="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 gap-10 px-6 py-10 lg:grid-cols-[220px_minmax(0,1fr)]">
 		<aside class="hidden lg:block">
 			<div
-				class="docs-nav sticky top-20 max-h-[calc(100vh-6.5rem)] overflow-y-auto overscroll-contain pb-4 pr-1">
+				class="docs-nav sticky top-28 max-h-[calc(100vh-6.5rem)] overflow-y-auto overscroll-contain pb-4 pr-1">
 				{@render navLinks()}
 			</div>
 		</aside>
@@ -262,9 +292,19 @@
 				{/if}
 			</nav>
 
+			{#if headings.length > 2}
+				<details class="mt-6 border-2 border-foreground p-3">
+					<summary class="cursor-pointer font-bold">On this page</summary>
+					<nav aria-label="On this page" class="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+						{#each headings as heading (heading.id)}
+							<a href="#{heading.id}" class="underline">{heading.title}</a>
+						{/each}
+					</nav>
+				</details>
+			{/if}
 			{@render children?.()}
 
-			<div class="mt-12 flex items-center justify-between gap-4 border-t-2 border-foreground pt-6">
+			<div class="mt-12 flex flex-col items-stretch justify-between gap-4 border-t-2 border-foreground pt-6 sm:flex-row sm:items-center">
 				{#if prev}
 					<a
 						href="{root}/{prev.slug}"
@@ -289,3 +329,4 @@
 		</main>
 	</div>
 </section>
+

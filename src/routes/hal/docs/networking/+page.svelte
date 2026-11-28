@@ -206,7 +206,7 @@ const lab    = new Request(Request.GET, 'https://lab-server.local', { insecure: 
 	<DocsTable headers={['Member', 'Description']} rows={requestMethods} monoCols={[0]} />
 </ApiCard>
 
-<h2 class="mt-12 text-2xl font-bold tracking-tight">Build-time checks</h2>
+<h2 id="build-time-checks" class="mt-12 text-2xl font-bold tracking-tight">Build-time checks</h2>
 <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
 	Two checks run before you flash. Using <code>WiFi</code>, <code>Request</code>, or
 	<code>Mqtt</code> on a board with no WiFi radio is a build error naming an ESP32 target. And a
