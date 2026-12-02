@@ -93,7 +93,7 @@ button.offInterrupt();`;
 
 	<MethodDoc name="get" signature="get(): boolean" returns="logical level">
 		<p>Reads the logical level. Safe in a bare expression:</p>
-		<CodeBlock code={'if (button.get()) { /* ... */ }'} label="expression-safe" class="mt-3" />
+		<CodeBlock code={'if (button.get()) { /* ... */ }'} label="expression-safe" lang="typescript" class="mt-3" />
 	</MethodDoc>
 
 	<MethodDoc name="toggle" signature="toggle(): void">

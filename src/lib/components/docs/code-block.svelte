@@ -1,13 +1,18 @@
 <script lang="ts">
 	import { cn } from '$lib/utils';
+	import { highlight, langFromLabel } from '$lib/highlight';
 
 	interface Props {
 		code: string;
 		label?: string;
+		/** shiki language; inferred from the label when omitted */
+		lang?: string;
 		class?: string;
 	}
 
-	let { code, label = '', class: className }: Props = $props();
+	let { code, label = '', lang, class: className }: Props = $props();
+
+	const html = $derived(highlight(code, lang ?? langFromLabel(label)));
 
 	let copied = $state(false);
 	let timer: ReturnType<typeof setTimeout>;
@@ -20,7 +25,7 @@
 	}
 </script>
 
-<div class={cn('border-2 border-foreground bg-zinc-950 shadow-sm', className)}>
+<div class={cn('border-2 border-foreground bg-[#101010] shadow-sm', className)}>
 	<div class="flex items-center justify-between border-b-2 border-zinc-800 px-3 py-1">
 		<span class="text-xs text-zinc-400">{label}</span>
 		<button
@@ -30,5 +35,7 @@
 			{copied ? 'copied!' : 'copy'}
 		</button>
 	</div>
-	<pre class="overflow-x-auto p-4 text-xs leading-relaxed text-zinc-100"><code>{code}</code></pre>
+	<div class="[&_pre]:overflow-x-auto [&_pre]:p-4 [&_pre]:text-xs [&_pre]:leading-relaxed">
+		{@html html}
+	</div>
 </div>

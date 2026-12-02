@@ -22,10 +22,10 @@
 			theme: 'theme-hal',
 			name: 'typeCAD/hal',
 			tag: 'firmware',
-			pitch: 'Write Zephyr in TypeScript.',
+			pitch: 'Write microcontroller firmware in TypeScript.',
 			points: [
 				'Every pin, bus, and part as a TypeScript object',
-				'Transpiles to clean C++ that runs on the board',
+				'Transpiles to C++ for boards running Zephyr RTOS',
 				'Tests execute on real hardware from one command'
 			],
 			cta: 'Write firmware',
@@ -65,7 +65,7 @@
 
 	{#each HALVES as half (half.href)}
 		<div
-			class="{half.theme} product-half group relative isolate flex flex-1 flex-col bg-background px-6 pb-16 pt-4 text-foreground text-center transition-[flex-grow] duration-200 md:min-h-[calc(100vh-5rem)] md:hover:grow-[1.1]">
+			class="{half.theme} product-half group relative isolate flex flex-1 flex-col bg-background px-6 pb-16 pt-4 text-foreground text-center md:min-h-[calc(100vh-5rem)]">
 			<!-- stretched link: the whole half is clickable -->
 			<a href={half.href} aria-label={half.name} class="absolute inset-0 z-10"></a>
 

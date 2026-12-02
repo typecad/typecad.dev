@@ -94,7 +94,7 @@ ac?.getPhaseDeg('v(vout)');`;
 		your PATH — one of the optional installs listed in Getting started."
 	imports={"pcb.simulate()"}>
 	{#snippet example()}
-		<CodeBlock code={divider} label="a 5 V divider, simulated" />
+		<CodeBlock code={divider} label="a 5 V divider, simulated" lang="typescript" />
 	{/snippet}
 	<h3 class="mt-6 text-sm font-bold uppercase tracking-widest">The netlist</h3>
 	<div class="mt-3">
@@ -173,7 +173,7 @@ ac?.getPhaseDeg('v(vout)');`;
 			<code>getDb</code> / <code>getPhaseDeg</code> for Bode-style checks:
 		</p>
 		<div class="mt-2">
-			<CodeBlock code={sweep} label="dc sweep + ac analysis" />
+			<CodeBlock code={sweep} label="dc sweep + ac analysis" lang="typescript" />
 		</div>
 	</MethodDoc>
 	<Callout>

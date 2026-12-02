@@ -42,7 +42,7 @@
 						class="flex shrink-0 items-center gap-1 font-bold sm:gap-2" aria-label="typeCAD home">
 						<span
 							class="hidden sm:inline-block size-5 border-2 border-foreground shadow-[3px_3px_0_0_hsl(0_0%_0%/1)] {swatch}"></span>
-						type<span class={accent}>CAD<span class="hidden sm:inline">{product ? `/${product}` : ''}</span></span>
+						<span>type<span class={accent}>CAD<span class="hidden sm:inline">{product ? `/${product}` : ''}</span></span></span>
 					</a>
 					<nav class="flex items-center gap-1 text-sm font-medium">
 						<a

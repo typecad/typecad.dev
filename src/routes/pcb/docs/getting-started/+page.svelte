@@ -89,7 +89,7 @@
 		is created in the current directory, including a VSCode workspace file — open it
 		and the project comes up ready to work. All the prompts can also be passed as flags:
 	</p>
-	<CodeBlock code={createFlags} label="non-interactive" class="mt-3" />
+	<CodeBlock code={createFlags} label="non-interactive" lang="shellscript" class="mt-3" />
 	<MethodDoc name="--help" signature="npx @typecad/pcb create --help">
 		<p>Lists every parameter for scripted project creation.</p>
 	</MethodDoc>
@@ -122,7 +122,7 @@
 		Add Component are the two you'll use constantly."
 	imports="workspace file · NPM Scripts · typeCAD/pcb extension">
 	{#snippet example()}
-		<CodeBlock code={addComponent} label="add a component" />
+		<CodeBlock code={addComponent} label="add a component" lang="shellscript" />
 	{/snippet}
 	<p class="text-sm leading-relaxed">
 		What the extension gives you day-to-day — hovers, viewer, cross-probing — is covered on

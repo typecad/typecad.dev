@@ -55,9 +55,9 @@ let html = await generateDiffs({
 		revisions. Git forms extract the board from history with git show — no stash, no checkout."
 	imports={"typecad-pcb diff <a> <b>"}>
 	{#snippet example()}
-		<CodeBlock code={fileVsFile} label="file vs file" />
-		<CodeBlock code={gitWorking} label="revision vs working tree" class="mt-2" />
-		<CodeBlock code={gitRevRev} label="revision vs revision" class="mt-2" />
+		<CodeBlock code={fileVsFile} label="file vs file" lang="shellscript" />
+		<CodeBlock code={gitWorking} label="revision vs working tree" lang="shellscript" class="mt-2" />
+		<CodeBlock code={gitRevRev} label="revision vs revision" lang="shellscript" class="mt-2" />
 	{/snippet}
 	<DocsTable headers={['Flag', 'Meaning']} rows={flags} monoCols={[0]} />
 	<Callout>The report opens in your browser automatically when it's ready.</Callout>
